@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Camera with a small snowflake: "cool" 4K camera -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- camera top bump -->
+    <path android:fillColor="#FFFFFF" android:pathData="M44,42 L48,35 L60,35 L64,42 Z" />
+    <!-- camera body -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M32,42 L76,42 A6,6 0 0 1 82,48 L82,72 A6,6 0 0 1 76,78 L32,78 A6,6 0 0 1 26,72 L26,48 A6,6 0 0 1 32,42 Z" />
+    <!-- lens -->
+    <path android:fillColor="#0E7490" android:pathData="M54,48 A12,12 0 1 1 53.99,48 Z" />
+    <path android:fillColor="#67E8F9" android:pathData="M54,53 A7,7 0 1 1 53.99,53 Z" />
+    <!-- snowflake -->
+    <path android:strokeColor="#0E7490" android:strokeWidth="1.6" android:strokeLineCap="round"
+        android:pathData="M74,47 L74,55 M70.5,49 L77.5,53 M70.5,53 L77.5,49" />
+</vector>

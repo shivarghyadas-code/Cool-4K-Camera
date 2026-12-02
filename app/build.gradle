@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from environment variables (set by the GitHub workflow).
+// Without them the debug key is used.
+def ksPath = System.getenv("KEYSTORE_FILE")
+def hasKeystore = ksPath != null && new File(ksPath).exists()
+// Each GitHub build gets a higher version number, so updates install over the old app.
+def runNumber = System.getenv("GITHUB_RUN_NUMBER")
+
+android {
+    namespace 'com.shivarghya.cool4k'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.shivarghya.cool4k'
+        minSdk 29          // Oppo F31 Pro runs Android 15 (ColorOS 15). 29+ gives the thermal API.
+        targetSdk 34
+        versionCode runNumber ? runNumber.toInteger() : 1
+        versionName runNumber ? "1.0." + runNumber : '1.0'
+    }
+
+    signingConfigs {
+        release {
+            if (hasKeystore) {
+                storeFile new File(ksPath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig hasKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+// No libraries: plain Android only. No internet permission at all.
+dependencies {
+}
