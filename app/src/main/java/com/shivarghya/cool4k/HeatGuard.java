@@ -43,10 +43,7 @@ final class HeatGuard {
         }
     };
 
-    private final PowerManager.OnThermalStatusChangedListener thermal = s -> {
-        status = s;
-        listener.onHeatChanged();
-    };
+    private final PowerManager.OnThermalStatusChangedListener thermal;
 
     private final Runnable poll = new Runnable() {
         @Override
@@ -68,6 +65,10 @@ final class HeatGuard {
         ctx = c;
         listener = l;
         pm = (PowerManager) c.getSystemService(Context.POWER_SERVICE);
+        thermal = s -> {
+            status = s;
+            listener.onHeatChanged();
+        };
     }
 
     void start() {
